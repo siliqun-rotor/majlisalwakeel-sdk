@@ -70,7 +70,6 @@ export interface Webhook {
 
 export type EventType =
   | "message.received"
-  | "message.held"
   | "send.delivered"
   | "send.bounced"
   | "send.complained";
