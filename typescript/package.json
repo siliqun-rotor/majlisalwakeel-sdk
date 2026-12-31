@@ -1,0 +1,50 @@
+{
+  "name": "@siliqun-rotor/majlisalwakeel",
+  "version": "1.0.0",
+  "description": "Majlis al-Wakeel SDK for TypeScript and JavaScript: email addresses for AI agents.",
+  "license": "MIT",
+  "author": "Siliqun Rotor",
+  "homepage": "https://app.majlisalwakeel.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/siliqun-rotor/majlisalwakeel-sdk.git",
+    "directory": "typescript"
+  },
+  "bugs": {
+    "url": "https://github.com/siliqun-rotor/majlisalwakeel-sdk/issues"
+  },
+  "keywords": ["majlisalwakeel", "email", "agents", "webhook", "sdk"],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false,
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/cjs/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test test/client.test.mjs test/webhook.test.mjs test/require.test.cjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "typescript": "^5.5.0"
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+/dist/
+typescript/dist/
+typescript/*.tgz
+python/dist/
+python/build/
+.DS_Store

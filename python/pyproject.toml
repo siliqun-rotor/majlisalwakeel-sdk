@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "majlisalwakeel"
+version = "1.0.0"
+description = "Majlis al-Wakeel SDK for Python: email addresses for AI agents."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Siliqun Rotor" }]
+keywords = ["majlisalwakeel", "email", "agents", "webhook", "sdk"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Operating System :: OS Independent",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://app.majlisalwakeel.com"
+Repository = "https://github.com/siliqun-rotor/majlisalwakeel-sdk"
+Changelog = "https://github.com/siliqun-rotor/majlisalwakeel-sdk/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["majlisalwakeel"]
+
+[tool.hatch.build.targets.sdist]
+include = ["majlisalwakeel", "tests", "README.md", "LICENSE", "pyproject.toml"]

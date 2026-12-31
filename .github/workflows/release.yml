@@ -1,0 +1,57 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: https://npm.pkg.github.com
+          scope: "@siliqun-rotor"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: The tag matches both package versions
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          test "$(node -p "require('./typescript/package.json').version")" = "$version"
+          grep -q "^version = \"$version\"$" python/pyproject.toml
+
+      - name: Test the source tree
+        run: |
+          python guard/public_surface_guard.py
+          python -m unittest discover -s guard -p "test_*.py"
+          (cd python && python -m unittest discover -s . -t . -p "test_*.py")
+          (cd typescript && npm ci && npm test)
+
+      - name: Build the packages
+        run: |
+          mkdir -p dist
+          (cd typescript && npm pack --pack-destination ../dist)
+          python -m pip install --quiet build
+          python -m build python --outdir dist
+
+      - name: Public surface of each built package
+        run: scripts/check_artifacts.sh dist
+
+      - name: Publish to GitHub Packages
+        working-directory: typescript
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create the GitHub Release
+        run: gh release create "$GITHUB_REF_NAME" dist/*.whl dist/*.tar.gz dist/*.tgz --title "$GITHUB_REF_NAME" --notes "See CHANGELOG.md."
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
