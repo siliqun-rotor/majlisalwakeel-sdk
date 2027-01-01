@@ -15,16 +15,10 @@ Both have no runtime dependencies and the same surface. The API itself is descri
 
 ## Install
 
-**TypeScript / JavaScript.** The package is on GitHub Packages. Point the scope at that
-registry in your project's `.npmrc`, sign in to it with a GitHub token that can read
-packages, then install:
-
-```
-@siliqun-rotor:registry=https://npm.pkg.github.com
-```
+**TypeScript / JavaScript.** The package is attached to each GitHub Release:
 
 ```sh
-npm install @siliqun-rotor/majlisalwakeel
+npm install https://github.com/siliqun-rotor/majlisalwakeel-sdk/releases/download/v1.0.0/siliqun-rotor-majlisalwakeel-1.0.0.tgz
 ```
 
 **Python.** The wheel is attached to each GitHub Release:
@@ -35,7 +29,7 @@ pip install https://github.com/siliqun-rotor/majlisalwakeel-sdk/releases/downloa
 
 ## API key
 
-Create a key in your Majlis al-Wakeel account under **Account > API keys**. Keep it in an
+Create a key in your Majlis al-Wakeel account under **Console > API keys**. Keep it in an
 environment variable or a secret store, never in code.
 
 ## Quick start

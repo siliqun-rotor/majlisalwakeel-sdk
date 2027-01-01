@@ -7,20 +7,15 @@ Node 18 or newer. No runtime dependencies. ES modules and CommonJS, with types.
 
 ## Install
 
-The package is on GitHub Packages. Point the scope at that registry in your project's
-`.npmrc`, sign in to it with a GitHub token that can read packages, then install:
-
-```
-@siliqun-rotor:registry=https://npm.pkg.github.com
-```
+The package is attached to each GitHub Release:
 
 ```sh
-npm install @siliqun-rotor/majlisalwakeel
+npm install https://github.com/siliqun-rotor/majlisalwakeel-sdk/releases/download/v1.0.0/siliqun-rotor-majlisalwakeel-1.0.0.tgz
 ```
 
 ## Use
 
-Create an API key in your Majlis al-Wakeel account under **Account > API keys**.
+Create an API key in your Majlis al-Wakeel account under **Console > API keys**.
 
 ```ts
 import { MajlisAlWakeel } from "@siliqun-rotor/majlisalwakeel";

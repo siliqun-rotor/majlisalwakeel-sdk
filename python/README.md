@@ -15,7 +15,7 @@ pip install https://github.com/siliqun-rotor/majlisalwakeel-sdk/releases/downloa
 
 ## Use
 
-Create an API key in your Majlis al-Wakeel account under **Account > API keys**.
+Create an API key in your Majlis al-Wakeel account under **Console > API keys**.
 
 ```python
 import os
